@@ -9,12 +9,12 @@ terraform {
   }
 
   backend "s3" {
-     bucket         = "jerney-terraform-state"
-     key            = "eks/terraform.tfstate"
-     region         = "eu-west-2"
-     dynamodb_table = "jerney-tf-lock"
-     encrypt        = true
-   }
+    bucket       = "jerney-terraform-state-791977518499"
+    key          = "eks/terraform.tfstate"
+    region       = "eu-west-2"
+    use_lockfile = true
+    encrypt      = true
+  }
 }
 
 provider "aws" {
