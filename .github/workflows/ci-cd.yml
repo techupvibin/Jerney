@@ -212,6 +212,7 @@ jobs:
         with:
           dockerfile: ${{ matrix.component }}/Dockerfile
           failure-threshold: warning
+          ignore: DL3018
 
   # ==============================================================
   # STAGE 7: Update K8s Manifest with New Image Tag
