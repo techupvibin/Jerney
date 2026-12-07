@@ -17,12 +17,10 @@ RUN apk --no-cache add dumb-init
 
 WORKDIR /app
 
-# Copy only production dependencies from build stage
-COPY --from=build /app/node_modules ./node_modules
-COPY src/ ./src/
-
-# Security: own files by non-root user
-COPY --chown=appuser:appgroup . .
+# Copy only production deps and source, owned by the non-root user
+COPY --from=build --chown=appuser:appgroup /app/node_modules ./node_modules
+COPY --chown=appuser:appgroup package.json ./
+COPY --chown=appuser:appgroup src/ ./src/
 
 USER appuser
 
