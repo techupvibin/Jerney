@@ -2,10 +2,12 @@
 FROM node:20-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json* ./
-RUN npm ci --only=production && npm cache clean --force
+RUN npm ci --omit=dev && npm cache clean --force
 
 # ---- Production stage ----
 FROM node:20-alpine AS production
+
+ENV NODE_ENV=production
 
 # Security: run as non-root user
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
@@ -20,7 +22,7 @@ COPY --from=build /app/node_modules ./node_modules
 COPY src/ ./src/
 
 # Security: own files by non-root user
-RUN chown -R appuser:appgroup /app
+COPY --chown=appuser:appgroup . .
 
 USER appuser
 
